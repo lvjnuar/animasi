@@ -1,0 +1,221 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Stop Asbun</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131a}}
+:root[data-theme="dark"]{--bg:#15131a}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);font-family:Fredoka,system-ui,sans-serif}
+#app{position:relative;max-width:480px;height:100%;max-height:920px;margin:0 auto;overflow:hidden;background:#111;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage{position:absolute;inset:0;overflow:hidden}
+#skip{position:absolute;top:8px;right:8px;z-index:60;border:0;border-radius:20px;padding:6px 12px;background:#0007;color:#fff;font:600 13px Fredoka,sans-serif}
+.mus{position:absolute;top:8px;left:8px;z-index:60;border-radius:20px;padding:6px 12px;background:#0007;color:#fff;font:500 12px Fredoka,sans-serif}
+.d{position:absolute;z-index:4;width:var(--w,16%);transform:translateX(-50%);transform-origin:50% 100%;transition:left 1s ease,bottom 1s ease,transform 1.2s ease;cursor:pointer}
+.d .g{transition:transform .5s;transform-origin:50% 100%}
+.d{touch-action:none}.ht{position:absolute;width:18px;z-index:50;pointer-events:none;animation:ft 1.2s forwards}@keyframes ft{to{transform:translateY(-70px) scale(1.4);opacity:0}}
+.d svg{display:block;width:100%;overflow:visible;transform-origin:50% 100%;animation:idle 2.2s ease-in-out infinite}
+.d.wad svg{animation:wad .45s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.d.mun svg{animation:mun .22s infinite}
+.d.wob svg{animation:wobs .8s}
+.d.hop svg{animation:hop .5s}
+@keyframes idle{50%{transform:scale(1.03,.97)}}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-26px) scale(.92,1.1)}70%{transform:scale(1.1,.9)}}
+@keyframes wad{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-6px)}}
+@keyframes mun{50%{transform:scale(1.08,.88)}}
+@keyframes wobs{to{transform:rotate(720deg)}}
+.tag{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font:600 10px/1 Fredoka,sans-serif;font-style:normal;background:#fff;color:#333;border-radius:9px;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 0 #0003;z-index:3}
+.sp{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translateX(-50%);width:max-content;max-width:130px;background:#fff;color:#222;font:500 12px/1.25 Fredoka,sans-serif;padding:6px 9px;border-radius:12px;z-index:9;text-align:center;animation:pp .25s}
+.sp.ang{background:#ffe1de;animation:shk2 .15s infinite}
+@keyframes pp{from{transform:translateX(-50%) scale(0)}}
+@keyframes shk2{50%{transform:translateX(-50%) rotate(3deg)}}
+.sleep .eye{transform:scaleY(.1);transform-box:fill-box;transform-origin:center}
+.bump,.lip{display:none}.bumpy .bump,.kiss .lip{display:inline}
+.dizzy::before{content:"* * *";position:absolute;left:50%;top:-4px;font:700 18px Fredoka,sans-serif;color:#ffd84a;z-index:5;animation:dz 1s linear infinite}
+@keyframes dz{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.sleep::after{content:"z";position:absolute;right:-2px;top:-4px;font:700 16px Fredoka,sans-serif;color:#fff;opacity:0;animation:zz 2.4s var(--dl,0s) infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-26px) scale(1.5)}}
+.cap{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:88%;background:#fffe;border-radius:16px;padding:7px 14px;font:600 14px/1.2 Fredoka,sans-serif;text-align:center;z-index:40;animation:pp .3s}
+.intro{background:linear-gradient(#ffe9a8,#ffc2d9 70%,#9be3a8 70%)}
+.ti{position:absolute;top:9%;width:100%;text-align:center;font:700 min(19vw,88px)/.95 Fredoka,sans-serif;color:#ff5e8a;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 5px 0 #c93d68}
+.ti span{display:inline-block;animation:wv 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
+@keyframes wv{50%{transform:translateY(-10px) rotate(-4deg)}}
+.sub{position:absolute;top:36%;width:100%;text-align:center;margin:0;font:500 16px Fredoka,sans-serif;color:#7a4b00}
+.go{position:absolute;left:50%;top:44%;transform:translateX(-50%);border:0;border-radius:30px;padding:12px 28px;background:#ff5e8a;color:#fff;font:700 18px Fredoka,sans-serif;box-shadow:0 5px 0 #c93d68;animation:pul 1s infinite;z-index:10}
+@keyframes pul{50%{transform:translateX(-50%) scale(1.08)}}
+.chat{background:#a9c8e8}
+.hd{position:absolute;top:0;left:0;right:0;height:120px;background:#517da2;color:#fff;padding:10px 70px 0 12px;z-index:5;font:700 17px Fredoka,sans-serif}
+.hd small{font-weight:500;font-size:12px;opacity:.8;margin-left:6px}
+.strip{position:absolute;left:0;right:0;bottom:6px;height:56px}
+.msgs{position:absolute;top:120px;left:0;right:0;bottom:0;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden}
+.m{max-width:82%;align-self:flex-start;background:#fff;border-radius:4px 14px 14px 14px;padding:5px 10px 6px;font:400 14px/1.3 system-ui,sans-serif;animation:pp2 .2s}
+.m b{display:block;font:600 12px system-ui,sans-serif}
+.typ{font:italic 12px system-ui,sans-serif;color:#2d4a66;padding-left:6px}
+@keyframes pp2{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.ap{display:inline-block;color:#ff1f1f;font:700 17px Fredoka,sans-serif;animation:ap .6s both}
+@keyframes ap{0%{transform:scale(0) rotate(-25deg)}60%{transform:scale(1.5) rotate(8deg)}100%{transform:none}}
+.big{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:700 min(15vw,72px) Fredoka,sans-serif;color:#ff1f1f;-webkit-text-stroke:3px #fff;paint-order:stroke fill;z-index:30;white-space:nowrap;animation:bg 1.6s both}
+.big span{display:inline-block;animation:ap .5s both}
+@keyframes bg{80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+.eat{background:linear-gradient(#ffd9a0,#ffe9c8 55%,#e8b78a 55%)}
+.tb{position:absolute;left:-2%;right:-2%;bottom:24%;height:11%;z-index:5;background:repeating-linear-gradient(90deg,#ff6b6b 0 24px,#fff 24px 48px);border-top:6px solid #e04848;border-radius:10px}
+.rs{position:absolute;bottom:27%;width:9%;aspect-ratio:1.5;z-index:6;background:radial-gradient(#f4b95c,#c9822b);border-radius:50% 50% 45% 45%}
+.tak{position:absolute;transform:translateX(-50%);font:700 28px Fredoka,sans-serif;color:#ff3b30;-webkit-text-stroke:2px #fff;paint-order:stroke fill;z-index:20;animation:pp .3s both}
+.night{background:linear-gradient(#1b1b4b,#43307a 71%,#2a2050 71%)}
+.st{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;animation:tw 1.5s infinite alternate}
+@keyframes tw{to{opacity:.2;transform:scale(.5)}}
+.mn{position:absolute;right:12%;top:12%;width:70px;height:70px;border-radius:50%;box-shadow:inset -16px -4px 0 #fff4c2}
+.bl{position:absolute;left:2%;right:2%;bottom:25%;height:8%;z-index:6;border-radius:14px;background:repeating-linear-gradient(90deg,#6c8cff 0 26px,#8aa4ff 26px 52px)}
+.walk{background:linear-gradient(#8fd3ff 0 66%,#7bd36a 66%)}
+.sun{position:absolute;right:8%;top:10%;width:64px;height:64px;border-radius:50%;background:#ffe14d;box-shadow:0 0 0 10px #ffe14d55}
+.cl{position:absolute;width:90px;height:34px;border-radius:30px;background:#fff;animation:cs 18s linear infinite}
+@keyframes cs{from{left:110%}to{left:-30%}}
+.gr{position:absolute;left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,#6cc35c 0 30px,#5fb450 30px 60px);animation:sl .6s linear infinite}
+@keyframes sl{to{background-position:-60px 0}}
+.bu{position:absolute;bottom:28%;width:60px;height:40px;background:#3fa34d;border-radius:30px 30px 0 0;animation:bs 5s linear infinite;animation-delay:var(--dl)}
+@keyframes bs{from{left:110%}to{left:-20%}}
+.lt{background:linear-gradient(#ffd6e0,#ffe9c6)}
+.paper{position:absolute;left:5%;right:5%;bottom:4%;height:55%;overflow:auto;padding:16px 18px;background:#fffaf0;border-radius:6px;box-shadow:0 6px 18px #0004;font:500 21px/1.3 Caveat,cursive;color:#4a3b34;scroll-behavior:smooth;transform:rotate(-1deg);z-index:6}
+.paper p{margin:0 0 12px;opacity:0;animation:fi 1s forwards}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.pt{position:absolute;top:-20px;width:9px;height:12px;border-radius:50%;z-index:7;animation:fall 8s linear infinite}
+@keyframes fall{to{transform:translateY(950px) rotate(360deg)}}
+.bq{position:absolute;left:12%;bottom:-8%;width:76%;z-index:5;transform-origin:50% 100%;animation:gr .6s .3s both}
+@keyframes gr{from{transform:scale(0)}}
+.cam{background:linear-gradient(#bcd9ee,#e6dcc8 65%,#b99872 65%)}
+.vf{position:absolute;inset:0;pointer-events:none;z-index:20;box-shadow:inset 0 0 90px #0008}
+.vf b{position:absolute;width:26px;height:26px;border:0 solid #fff}
+.vf b:nth-of-type(1){top:80px;left:14px;border-width:3px 0 0 3px}.vf b:nth-of-type(2){top:80px;right:14px;border-width:3px 3px 0 0}
+.vf b:nth-of-type(3){bottom:14px;left:14px;border-width:0 0 3px 3px}.vf b:nth-of-type(4){bottom:14px;right:14px;border-width:0 3px 3px 0}
+.rec{position:absolute;left:22px;bottom:24px;color:#ff2d2d;font:700 14px Fredoka,sans-serif;animation:bl 1s steps(2) infinite}
+.rec::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2d2d;margin-right:6px}
+@keyframes bl{50%{opacity:0}}
+.tm{position:absolute;right:22px;bottom:24px;color:#fff;font:500 13px monospace}
+.sm{position:absolute;left:50%;top:40%;width:60%;transform:translate(-50%,-50%) rotate(-12deg);z-index:30;animation:pp .3s both}
+.cl2{position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:25;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(#fff 55%,#fffc 70%,transparent 71%);font:700 24px Fredoka,sans-serif;color:#e63946;animation:cw .2s infinite alternate}
+@keyframes cw{to{transform:translate(-50%,-50%) scale(1.08) rotate(5deg)}}
+.shk{animation:shake .08s infinite}
+@keyframes shake{25%{transform:translate(4px,-3px)}75%{transform:translate(-4px,3px)}}
+.off{animation:crt .7s forwards}
+@keyframes crt{60%{transform:scale(1,.02);filter:brightness(3)}100%{transform:scale(0);opacity:0}}
+.end{background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end h1{margin:0;font:700 min(18vw,88px)/.95 Fredoka,sans-serif;animation:fi 1s both}
+.end p{margin:16px 0 0;font:500 18px Fredoka,sans-serif;color:#ffd84a;opacity:0;animation:fi 1.2s 1s both}
+.end .go{position:static;transform:none;margin-top:36px;animation:none;opacity:0;animation:fi 1s 2.4s both}
+</style></head><body>
+<div id="app"><div id="stage" class="stage"></div><button id="skip" hidden>skip ›</button></div>
+<input type="file" id="mf" accept="audio/*" hidden><audio id="bgm"></audio>
+<script>
+const $=s=>document.querySelector(s),S=$('#stage'),K=$('#skip'),B=$('#bgm'),MF=$('#mf');
+let sk=0,ab=()=>{},AC,inL=0,fd,DR=0;
+const wait=ms=>new Promise((r,j)=>{if(sk)return j('s');const t=setTimeout(r,ms);ab=()=>{clearTimeout(t);j('s')}});
+async function run(f){sk=0;try{await f()}catch(e){if(e!=='s')console.error(e)}}
+K.onclick=()=>{sk=1;ab()};
+const ac=()=>AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+function tone(a,b,d,ty='square',v=.12,t0=0){try{const x=ac(),o=x.createOscillator(),g=x.createGain(),f=x.createBiquadFilter(),t=x.currentTime+t0;f.type='lowpass';f.frequency.value=2400;o.type=ty;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f);f.connect(g);g.connect(x.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={quack(p=1){tone(700*p,380*p,.09,'sawtooth',.1);tone(650*p,330*p,.11,'sawtooth',.1,.11)},pop(){tone(300,900,.08,'sine',.2)},boing(){tone(180,700,.28,'sine',.2)},flick(){tone(1400,200,.07,'square',.12)},bonk(){tone(200,50,.18,'sine',.35)},munch(){tone(260,140,.05,'square',.08)},snore(p=1){tone(110*p,55*p,.7,'sawtooth',.07)},mwah(){tone(900,1600,.1,'sine',.2);tone(1600,600,.12,'sine',.2,.1)},burp(){tone(140,60,.5,'sawtooth',.15)},laugh(){for(let i=0;i<7;i++)tone(520+(i%2)*120,420,.09,'triangle',.14,i*.13)},click(){tone(900,100,.05,'square',.2)},ding(){tone(1000,1200,.25,'sine',.12)}};
+function fade(up){clearInterval(fd);if(up){B.volume=0;B.play().catch(()=>{});fd=setInterval(()=>{B.volume=Math.min(.8,B.volume+.04);if(B.volume>=.8)clearInterval(fd)},300)}else{fd=setInterval(()=>{B.volume=Math.max(0,B.volume-.08);if(!B.volume){B.pause();clearInterval(fd)}},200)}}
+MF.onchange=()=>{if(!MF.files[0])return;B.src=URL.createObjectURL(MF.files[0]);document.querySelectorAll('.mus').forEach(l=>l.textContent='♪ song added');if(inL)fade(1)};
+
+const P={nebula:['Nebula','#ffd84a','bow','#ff4fa3'],shila:['Shila','#ffe27a','bow','#9b4dff'],eteng:['Eteng','#ffcf4d','bow','#2a9df4'],cimpluk:['Cimpluk','#ffdc5e','apron','#e5483b'],joel:['Joel','#fff08a','bow','#1fa971'],jayden:['Jayden','#ffd23f','cap','#3a86ff'],fadhim:['Fadhim','#ffe066','cap','#e67e00'],jareth:['Jareth','#ffd84a','cap','#e63946']};
+const ids=Object.keys(P);
+function svg(id){const[,c,a,k]=P[id];
+const acc=a=='bow'?`<g transform="translate(68 14)"><path d="M0 0L-11-7V7ZM0 0L11-7V7Z" fill="${k}"/><circle r="3.2" fill="${k}" stroke="#0003"/></g>`:a=='cap'?`<path d="M27 25Q50 0 73 25Z" fill="${k}"/><path d="M58 24h24q-3 7-16 7h-8z" fill="${k}"/><circle cx="50" cy="8" r="3" fill="#fff"/>`:`<path d="M34 20q-5-14 9-12 7-8 14 0 14-2 9 12z" fill="#fff" stroke="#0002"/>`;
+const apron=a=='apron'?`<path d="M35 58h30l4 32H31z" fill="${k}" opacity=".92"/><rect x="42" y="74" width="16" height="10" rx="2" fill="#fff8"/>`:'';
+return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="26" ry="4" fill="#0002"/><ellipse cx="38" cy="92" rx="9" ry="4" fill="#ff9a2e"/><ellipse cx="62" cy="92" rx="9" ry="4" fill="#ff9a2e"/><ellipse cx="50" cy="66" rx="31" ry="25" fill="${c}"/><ellipse cx="50" cy="72" rx="17" ry="14" fill="#fff6c9"/><ellipse cx="24" cy="64" rx="8" ry="14" fill="${c}" stroke="#0002" transform="rotate(20 24 64)"/><ellipse cx="76" cy="64" rx="8" ry="14" fill="${c}" stroke="#0002" transform="rotate(-20 76 64)"/>${apron}<circle cx="50" cy="36" r="24" fill="${c}"/><path d="M50 13q-5-9 3-11" stroke="${c}" fill="none" stroke-width="4" stroke-linecap="round"/><g class="eye"><ellipse cx="40" cy="34" rx="3.6" ry="4.6" fill="#222"/><circle cx="41.3" cy="32.5" r="1.4" fill="#fff"/></g><g class="eye"><ellipse cx="60" cy="34" rx="3.6" ry="4.6" fill="#222"/><circle cx="61.3" cy="32.5" r="1.4" fill="#fff"/></g><circle cx="31" cy="44" r="4.5" fill="#ff8fa3" opacity=".6"/><circle cx="69" cy="44" r="4.5" fill="#ff8fa3" opacity=".6"/><ellipse cx="50" cy="45" rx="12" ry="6.5" fill="#ff9a2e"/><path d="M42 44q8 4 16 0" stroke="#d9741a" fill="none" stroke-width="1.5" stroke-linecap="round"/><g class="lip" transform="translate(50 47) scale(.45)"><path d="M0 0c-4-4-12-2-9 5 2 4 9 7 9 7s7-3 9-7c3-7-5-9-9-5z" fill="#ff3f7a"/></g>${acc}<g class="bump"><circle cx="36" cy="16" r="7" fill="#ff9d4d"/><circle cx="62" cy="13" r="6" fill="#ff9d4d"/><circle cx="34" cy="14" r="2" fill="#fff9"/></g></svg>`}
+const W=['kwek!','hihi','miss u','hug?','hehe','sini sini'];
+function hearts(e,n=5){const s=S.getBoundingClientRect(),r=e.getBoundingClientRect();for(let i=0;i<n;i++){const h=document.createElement('div');h.className='ht';h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z" fill="#ff5e8a"/></svg>';h.style.left=(r.left-s.left+Math.random()*r.width)+'px';h.style.top=(r.top-s.top+Math.random()*r.height*.5)+'px';h.style.animationDelay=i*.08+'s';S.appendChild(h);setTimeout(()=>h.remove(),1500)}}
+function tap(e){if(e._m){e._m=0;return}e._n=(e._n||0)+1;const n=e._n;hop(e);sfx.quack(.8+(ids.indexOf(e.dataset.id)%4)*.2+Math.random()*.2);if(n%3==0)say(e,W[Math.floor(Math.random()*W.length)],1400);if(n%5==0){e.classList.add('wob');setTimeout(()=>e.classList.remove('wob'),900);hearts(e);sfx.boing()}}
+function drag(e){let sx,sy,x0,y0,on=0;e.addEventListener('pointerdown',ev=>{on=1;e._m=0;sx=ev.clientX;sy=ev.clientY;const s=S.getBoundingClientRect(),r=e.getBoundingClientRect();x0=r.left+r.width/2-s.left;y0=s.bottom-r.bottom;e.style.transition='none';e.style.zIndex=12;e.setPointerCapture(ev.pointerId)});e.addEventListener('pointermove',ev=>{if(!on)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)e._m=1;if(!e._m)return;const s=S.getBoundingClientRect();e.style.left=((x0+dx)/s.width*100)+'%';e.style.bottom=((y0-dy)/s.height*100)+'%'});e.addEventListener('pointerup',()=>{if(!on)return;on=0;e.style.transition='';if(e._m){sfx.boing();hop(e)}})}
+function hop(e){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('hop'),520)}
+function duck(id,x,y,w,par=S){const e=document.createElement('div');e.className='d';e.dataset.id=id;e.style.cssText=`left:${x}%;bottom:${y}%;--w:${w}%`;e.innerHTML=`<i class="tag">${P[id][0]}</i><div class="g">${svg(id)}</div>`;e.onclick=()=>tap(e);if(DR&&par===S)drag(e);par.appendChild(e);return e}
+function say(e,t,ms=1800,c=''){e.querySelectorAll('.sp').forEach(x=>x.remove());const b=document.createElement('div');b.className='sp '+c;b.textContent=t;e.appendChild(b);setTimeout(()=>b.remove(),ms)}
+function st(c){S.className='stage '+c;S.innerHTML='';DR=0}
+function cap(t){let c=S.querySelector('.cap');if(!c){c=document.createElement('div');c.className='cap';S.appendChild(c)}c.textContent=t}
+
+function intro(){K.hidden=true;sk=0;inL=0;try{B.pause();B.currentTime=0}catch(e){}st('intro');DR=1;
+const L=s=>[...s].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+S.innerHTML=`<label class="mus" for="mf">${B.src?'♪ song added':'♪ optional: add your Dorothea file'}</label><div class="ti">${L('STOP')}<br>${L('ASBUN')}</div><p class="sub">a tiny duck gang story</p><button class="go">tap to start</button>`;
+ids.forEach((id,i)=>duck(id,15+(i%4)*23.3,i<4?24:8,18));
+const g=S.querySelector('.go');
+g.onclick=async()=>{g.disabled=true;ac().resume();sfx.pop();for(const d of S.querySelectorAll('.d')){hop(d);sfx.quack(.9+Math.random()*.6);await wait(130)}await wait(500);play()}}
+
+async function chat(){st('chat');
+S.innerHTML='<div class="hd">Stop Asbun<small>8 anggota</small><div class="strip"></div></div><div class="msgs"></div>';
+const M=S.querySelector('.msgs'),ds={};ids.forEach((id,i)=>ds[id]=duck(id,7+i*12.3,0,11,S.querySelector('.strip')));
+const post=async(id,t,fast)=>{if(!fast){const y=document.createElement('div');y.className='typ';y.textContent=P[id][0]+' lagi ngetik...';M.appendChild(y);await wait(550);y.remove()}
+const m=document.createElement('div');m.className='m';m.innerHTML=`<b style="color:${P[id][3]}">${P[id][0]}</b>${t}`;M.appendChild(m);hop(ds[id]);sfx.pop();sfx.quack(1+Math.random()*.5);await wait(fast?380:750)};
+const T=[['cimpluk','woi risol baru mateng nih, goceng dapet dua. ada yang mau ga?'],['nebula','mau dong mpluk, anter ke bekasi ya. gua tungguin di depan gang'],['eteng','bekasi mulu lu, kayak ga ada kota lain di dunia ini'],['nebula','heh bekasi tuh pusat peradaban ya, lu aja yang kurang jalan-jalan'],['jareth','hahaha bekasi dimana sih, jauhan mana sama papua'],['joel','jareth lu ngetik dari atas pohon ya, sinyal lu kan sisa garis dua'],['jareth','iya anjir, gua naik pohon dulu buat kirim stiker. tapi tetep sampe wkwk'],['cimpluk','risol gua aja udah sampe papua kemaren, jaret doang yang belom bayar'],['shila','dia ngutang sebelas biji mpluk, gua saksi'],['jareth','fitnah, itu cuma sembilan. sisanya gua makan sambil nunggu lu pada bales'],['fadhim','lu makan atau lu pelihara risol sih'],['eteng','dia mah makan doang, ngomongnya paling gede'],['nebula','jareth tuh kalo laper bisa lupa nama sendiri'],['joel','namanya juga bukan jareth, aslinya risol berjalan'],['jareth','heh diem lu semua, gua lagi diet sebenernya'],['cimpluk','diet apaan, kemaren lu beli dua puluh'],['jayden','hah?'],['jareth','hanyuttt'],['fadhim','hanyuttt'],['shila','apasih']];
+for(const[i,t]of T)await post(i,t);
+for(const i of ids)await post(i,'<span class="ap">apantatt!!</span>',1);
+const bg=document.createElement('div');bg.className='big';bg.innerHTML=[...'APANTAT!!'].map((c,i)=>`<span style="animation-delay:${i*.07}s">${c}</span>`).join('');S.appendChild(bg);sfx.boing();ids.forEach(i=>hop(ds[i]));await wait(1700);bg.remove();
+await post('cimpluk','yaudah ke tempat gua aja, makan risol bareng. jareth yang bayar');
+await post('jareth','lah kok gua');await wait(800)}
+
+async function eat(full){st('eat');cap(full?'Makan bareng lagi. Kali ini Jareth kalap.':'Makan bareng. Risol Cimpluk, tentu aja.');
+const L=[['cimpluk',15,41],['shila',38,41],['eteng',62,41],['joel',85,41],['jayden',14,33],['nebula',38,33],['jareth',62,33],['fadhim',86,33]],D={};
+L.forEach(([i,x,y])=>D[i]=duck(i,x,y,17));
+S.insertAdjacentHTML('beforeend','<div class="tb"></div>'+Array.from({length:10},(_,i)=>`<div class="rs" style="left:${6+i*9}%"></div>`).join(''));
+const R=()=>{const r=S.querySelector('.rs');r&&r.remove()},munch=async(e,n)=>{e.classList.add('mun');for(let i=0;i<n;i++){sfx.munch();await wait(180)}e.classList.remove('mun')};
+sfx.ding();say(D.cimpluk,full?'sisa dikit nih, rebutan ya!':'risol gua, goceng dapet dua!');await wait(1500);
+if(!full){for(const e of Object.values(D)){R();await munch(e,3)}Object.values(D).forEach(e=>hop(e));sfx.quack();say(D.jayden,'enak gila');await wait(1400);return}
+const g=D.jareth.querySelector('.g');
+for(let i=0;i<6;i++){R();await munch(D.jareth,4);g.style.transform=`scale(${1+(i+1)*.14},${1+(i+1)*.05})`;sfx.boing();if(i==2)say(D.jareth,'belom kenyang!',1200)}
+say(D.jareth,'gua kenyang bangettt...',2000);sfx.burp();await wait(2000);
+D.nebula.style.left='44%';await wait(1200);sfx.flick();hop(D.nebula);
+const t=document.createElement('div');t.className='tak';t.textContent='TAK!';t.style.cssText='left:62%;bottom:50%';S.appendChild(t);setTimeout(()=>t.remove(),1200);
+D.jareth.classList.add('wob');g.style.transform='scale(1.25,1)';sfx.boing();setTimeout(()=>D.jareth.classList.remove('wob'),900);await wait(1000);
+say(D.nebula,'Rakus banget lu! Itu jatah orang juga, bego!',3000,'ang');sfx.quack(.6);sfx.quack(.65);await wait(1700);
+say(D.jareth,'iya iya ampun, sakit nyet',2200);await wait(1300);say(D.shila,'hahaha mampus',1800);sfx.quack(1.4);await wait(1900)}
+
+async function slp(){st('night');cap('Tidur bareng. Rame, tapi akur.');
+for(let i=0;i<22;i++)S.insertAdjacentHTML('beforeend',`<i class="st" style="left:${Math.random()*96}%;top:${Math.random()*60}%;animation-delay:${Math.random()*2}s"></i>`);
+S.insertAdjacentHTML('beforeend','<div class="mn"></div>');
+const D=ids.map((id,i)=>{const e=duck(id,6.25+i*12.5,29,12);e.classList.add('sleep');e.style.setProperty('--dl',i*.35+'s');return e});
+S.insertAdjacentHTML('beforeend','<div class="bl"></div>');await wait(1200);
+for(let i=0;i<6;i++){sfx.snore(i%2?1:.8);hop(D[7]);if(i==1)say(D[7],'ngrokkk... risol...',1800);if(i==2){say(D[5],'zzz... tak!',1500);sfx.flick()}if(i==4)say(D[0],'mmh... lima menit lagi',1600);await wait(1500)}}
+
+async function wk(){st('walk');cap('Jalan bareng. Gatau mau kemana, yang penting bareng.');
+S.insertAdjacentHTML('beforeend','<div class="sun"></div><div class="cl" style="top:14%;animation-delay:-4s"></div><div class="cl" style="top:24%;animation-delay:-12s"></div><div class="gr"></div>'+[0,1.6,3.2].map(d=>`<div class="bu" style="--dl:-${d}s"></div>`).join(''));
+const D=ids.map((id,i)=>{const e=duck(id,6.25+i*12.5,22,12);e.classList.add('wad');e.style.setProperty('--dl',i*.07+'s');return e});
+const Ls=[[0,'mau kemana nih?'],[5,'hah?'],[6,'hanyuttt'],[3,'yang penting bareng'],[7,'tungguin guaa!'],[1,'gua capek, gendong dong'],[2,'ga ada yang gendong, jalan sendiri'],[4,'liat awannya, mirip bebek'],[7,'itu emang bebek anjir']];
+for(const[i,t]of Ls){say(D[i],t,1600);sfx.quack(1+Math.random()*.5);await wait(1500)}}
+
+const BQ='<svg class="bq" viewBox="0 0 100 100"><g stroke="#3c9d5a" stroke-width="3" fill="none"><path d="M50 95V50M50 95L30 52M50 95L70 52M50 95L18 66M50 95L82 66"/></g><g><circle cx="30" cy="46" r="10" fill="#ff7eb6"/><circle cx="50" cy="38" r="11" fill="#ff5e5e"/><circle cx="70" cy="46" r="10" fill="#b58cff"/><circle cx="18" cy="62" r="9" fill="#ffd84a"/><circle cx="82" cy="62" r="9" fill="#ff9ebb"/></g><g fill="#ffd84a"><circle cx="30" cy="46" r="3.5"/><circle cx="50" cy="38" r="4"/><circle cx="70" cy="46" r="3.5"/></g><path d="M30 78L50 98L70 78L62 62H38Z" fill="#ffe3ef" stroke="#f08ab1"/><path d="M44 88l6 4 6-4-6-3z" fill="#e63946"/></svg>';
+const LET=["Hey, you guys.","It’s Jareth. If you’re reading this, hi. I hope you’re doing okay, wherever you are.","I don’t really know how to start this. It’s been a long time, and somewhere along the way we just lost contact. Nobody fought, nobody walked away angry. Life got loud, everyone got busy, and the chat slowly went quiet.","Now I don’t know where any of you are. I don’t know what you’re doing, what you’re worried about lately, or if you’re happy. That’s the part that gets me, how people who were in my life every single day can turn into people I can’t even picture a regular Tuesday for.","I think about you more than I’d admit. It usually comes out of nowhere. A random song, a street at night, a message I want to send to someone and then I realize I don’t know who still reads mine.","So first of all, thank you. Really. Thank you for being my people when I needed people. Thank you for laughing when I was being dumb, for staying when I was annoying, and for making me feel like I belonged somewhere without ever having to earn it.","I never said that back then, because it felt weird to say serious things. So I’m saying it now.","I miss you. Each one of you, in your own way. I miss how loud it was when we were all together, and how quiet it got when someone left the room. I miss being known by people without having to explain myself.","I’m bad at writing this kind of thing, so I brought flowers. They’re a little crushed. Duck hands, sorry.","I don’t know if you’ll ever see this. Maybe we won’t be in the same room again, and honestly I’ve made peace with that, mostly. Life moves people around like that.","But if there’s another life, another town, another version of all of us, I’d still find you. I’d still want to be your friend. Every single time, without even thinking about it.","Until then, please take care of yourselves. Eat properly. Sleep enough. Call your mom. Be kind to yourself the way you were always kind to me.","And if you ever feel like it, say hi. I’ll answer right away. I promise.","With all my love (and a really big hug),<br>Jareth"];
+async function lt(){st('lt');inL=1;
+S.insertAdjacentHTML('beforeend',(B.src?'':'<label class="mus" for="mf">♪ add Dorothea</label>')+Array.from({length:14},(_,i)=>`<i class="pt" style="left:${Math.random()*100}%;animation-delay:-${Math.random()*8}s;animation-duration:${6+Math.random()*5}s;background:${['#ff9ebb','#fff','#ffd84a'][i%3]}"></i>`).join('')+'<div class="paper"></div>');
+DR=1;const j=duck('jareth',50,61,32);j.insertAdjacentHTML('beforeend',BQ);sfx.ding();say(j,'for you guys',3000);ids.filter(i=>i!='jareth').forEach((id,i)=>duck(id,8+i*14,83,11));setTimeout(()=>say(j,'tap and drag us!',3500),4000);
+if(B.src)fade(1);
+const p=S.querySelector('.paper');
+const tot=LET.reduce((a,t)=>a+1100+t.length*24,0),f=B.src&&isFinite(B.duration)?Math.max(1,(B.duration*1000-6000)/tot):1;
+for(const t of LET){const e=document.createElement('p');e.innerHTML=t;p.appendChild(e);p.scrollTop=p.scrollHeight;await wait(f*(1100+t.length*24))}
+await wait(2500)}
+
+async function fin(){st('cam');inL=0;
+S.insertAdjacentHTML('beforeend','<div class="vf"><span class="rec">REC</span><span class="tm">00:00:07</span><b></b><b></b><b></b><b></b></div>');
+cap('Kamera Joel nyala. Jareth jalan mendekat.');
+const j=duck('jareth',50,16,18);await wait(900);
+j.style.bottom='10%';j.style.transform='translateX(-50%) scale(2.6)';sfx.boing();await wait(1500);
+cap('Jareth nyium kamera.');j.classList.add('kiss');sfx.mwah();hop(j);
+S.insertAdjacentHTML('beforeend','<svg class="sm" viewBox="-12 -12 24 24"><path d="M0 0c-4-4-12-2-9 5 2 4 9 7 9 7s7-3 9-7c3-7-5-9-9-5z" fill="#ff3f7a" opacity=".8"/></svg>');await wait(1600);
+cap('Semua orang dateng. Keroyok.');
+const O=['nebula','shila','eteng','cimpluk','jayden','fadhim'].map((id,i)=>duck(id,i<3?-15:115,12,18));
+await wait(100);O.forEach((e,i)=>{e.style.left=(30+i*8)+'%';hop(e)});await wait(1100);
+S.insertAdjacentHTML('beforeend','<div class="cl2">BAK BUK BAK BUK!!</div>');S.classList.add('shk');
+for(let i=0;i<7;i++){sfx.bonk();sfx.quack(.8+Math.random());O.forEach(e=>hop(e));await wait(300)}
+S.classList.remove('shk');S.querySelector('.cl2').remove();
+O.forEach((e,i)=>e.style.left=(i<3?10+i*12:66+(i-3)*12)+'%');
+j.classList.remove('kiss');j.classList.add('bumpy','dizzy');cap('Jareth benjol. Kepalanya muter-muter.');sfx.boing();await wait(2200);
+cap('Joel ketawa. Terus kamera dimatiin.');
+const jo=duck('joel',50,-6,42);sfx.laugh();say(jo,'WKWKWKWK',2200);
+for(let i=0;i<4;i++){hop(jo);await wait(450)}
+await wait(600);sfx.click();S.classList.add('off');await wait(900);
+S.className='stage end';S.innerHTML='<h1>STOP<br>ASBUN</h1><p>Jareth kangen katanya.</p><button class="go" id="re">ulang</button>';K.hidden=true;$('#re').onclick=intro}
+
+async function play(){K.hidden=false;for(const f of [chat,()=>eat(0),slp,()=>eat(1),wk,lt,fin])await run(f)}
+try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}}catch(e){}
+intro();
+</script></body></html>
